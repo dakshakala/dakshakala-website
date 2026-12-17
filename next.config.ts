@@ -45,6 +45,12 @@ const nextConfig: NextConfig = {
     return webpackConfig
   },
   reactStrictMode: true,
+  // Keep the production build within Hostinger's build limits (Next 16.3.3+ must build with webpack there)
+  experimental: {
+    cpus: 1,
+    webpackMemoryOptimizations: true,
+    webpackBuildWorker: true,
+  },
   redirects,
   turbopack: {
     root: path.resolve(dirname),

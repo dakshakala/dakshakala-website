@@ -12,6 +12,7 @@ import { Users } from './collections/Users'
 import { ArtForms, Artworks, Batches, Courses, Masters, Materials } from './collections/studio/catalogue'
 import { Assignments, Certificates, DiscountCodes, Enrolments, FAQs, Orders, StudentFiles } from './collections/studio/people'
 import { staffOnlyDefaults } from './plugins/staffOnlyDefaults'
+import { mcp } from './plugins/mcp'
 import { migrations } from './migrations'
 import { Footer } from './Footer/config'
 import { Header } from './Header/config'
@@ -103,7 +104,7 @@ export default buildConfig({
   },
   cors: [getServerSideURL()].filter(Boolean),
   globals: [Header, Footer],
-  plugins: [...plugins, staffOnlyDefaults],
+  plugins: [...plugins, mcp, staffOnlyDefaults],
   secret: process.env.PAYLOAD_SECRET,
   sharp,
   typescript: {

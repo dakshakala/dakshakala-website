@@ -40,6 +40,7 @@ export default buildConfig({
       titleSuffix: ' · Dakshakala Studio admin',
       icons: [
         { rel: 'icon', type: 'image/x-icon', url: '/favicon.ico' },
+        { rel: 'icon', type: 'image/svg+xml', url: '/favicon.svg' },
         { rel: 'apple-touch-icon', url: '/apple-touch-icon.png' },
       ],
     },

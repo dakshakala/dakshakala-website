@@ -9,7 +9,7 @@ interface Props {
   priority?: 'auto' | 'high' | 'low'
 }
 
-// Dakshakala emblem (page 2 of the "Dakshakala" Canva design), transparent background
+// Primary Dakshakala logo (brand/dakshakala-logo-primary.svg)
 export const Logo = (props: Props) => {
   const { loading: loadingFromProps, priority: priorityFromProps, className } = props
 
@@ -20,13 +20,13 @@ export const Logo = (props: Props) => {
     /* eslint-disable @next/next/no-img-element */
     <img
       alt={SITE_NAME}
-      width={440}
-      height={440}
+      width={1500}
+      height={1500}
       loading={loading}
       fetchPriority={priority}
       decoding="async"
       className={clsx('h-20 w-20 md:h-24 md:w-24', className)}
-      src="/logo.png"
+      src="/logo.svg"
     />
   )
 }

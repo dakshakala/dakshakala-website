@@ -36,7 +36,13 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
     user: Users.slug,
-    meta: { titleSuffix: ' · Dakshakala Studio admin' },
+    meta: {
+      titleSuffix: ' · Dakshakala Studio admin',
+      icons: [
+        { rel: 'icon', type: 'image/x-icon', url: '/favicon.ico' },
+        { rel: 'apple-touch-icon', url: '/apple-touch-icon.png' },
+      ],
+    },
     livePreview: {
       breakpoints: [
         {

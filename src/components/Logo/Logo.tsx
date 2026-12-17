@@ -5,23 +5,28 @@ import { SITE_NAME } from '@/utilities/site'
 
 interface Props {
   className?: string
-  // Kept for the existing call sites; the text wordmark has nothing to load
   loading?: 'lazy' | 'eager'
   priority?: 'auto' | 'high' | 'low'
 }
 
-// Text wordmark until a Dakshakala logo file is added. It is drawn white like the
-// template's logo, so the `invert dark:invert-0` classes in the header still apply.
-export const Logo = ({ className }: Props) => {
+// Dakshakala emblem (page 2 of the "Dakshakala" Canva design), transparent background
+export const Logo = (props: Props) => {
+  const { loading: loadingFromProps, priority: priorityFromProps, className } = props
+
+  const loading = loadingFromProps || 'lazy'
+  const priority = priorityFromProps || 'low'
+
   return (
-    <span
-      aria-label={SITE_NAME}
-      className={clsx(
-        'inline-block text-white text-2xl font-semibold tracking-tight leading-[34px] whitespace-nowrap',
-        className,
-      )}
-    >
-      Dakshakala
-    </span>
+    /* eslint-disable @next/next/no-img-element */
+    <img
+      alt={SITE_NAME}
+      width={440}
+      height={440}
+      loading={loading}
+      fetchPriority={priority}
+      decoding="async"
+      className={clsx('h-20 w-20 md:h-24 md:w-24', className)}
+      src="/logo.png"
+    />
   )
 }

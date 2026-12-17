@@ -1,29 +1,27 @@
 import clsx from 'clsx'
 import React from 'react'
 
+import { SITE_NAME } from '@/utilities/site'
+
 interface Props {
   className?: string
+  // Kept for the existing call sites; the text wordmark has nothing to load
   loading?: 'lazy' | 'eager'
   priority?: 'auto' | 'high' | 'low'
 }
 
-export const Logo = (props: Props) => {
-  const { loading: loadingFromProps, priority: priorityFromProps, className } = props
-
-  const loading = loadingFromProps || 'lazy'
-  const priority = priorityFromProps || 'low'
-
+// Text wordmark until a Dakshakala logo file is added. It is drawn white like the
+// template's logo, so the `invert dark:invert-0` classes in the header still apply.
+export const Logo = ({ className }: Props) => {
   return (
-    /* eslint-disable @next/next/no-img-element */
-    <img
-      alt="Payload Logo"
-      width={193}
-      height={34}
-      loading={loading}
-      fetchPriority={priority}
-      decoding="async"
-      className={clsx('max-w-[9.375rem] w-full h-[34px]', className)}
-      src="https://raw.githubusercontent.com/payloadcms/payload/3.x/packages/ui/src/assets/payload-logo-light.svg"
-    />
+    <span
+      aria-label={SITE_NAME}
+      className={clsx(
+        'inline-block text-white text-2xl font-semibold tracking-tight leading-[34px] whitespace-nowrap',
+        className,
+      )}
+    >
+      Dakshakala
+    </span>
   )
 }
